@@ -1,0 +1,1828 @@
+<!DOCTYPE html>
+<!-- saved from url=(0141)file:///C:/Users/HM%20LO%20GOMTINAGAR/Documents/Codex/2026-06-22/https-forms-gle-em3fskxcwswthfd99/outputs/daycare-daily-report-software.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Day Care Daily Report Software</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17202a;
+      --muted: #607184;
+      --line: #d7dee8;
+      --panel: #ffffff;
+      --wash: #f4f7fb;
+      --brand: #0f766e;
+      --brand-dark: #115e59;
+      --accent: #d97706;
+      --good: #15803d;
+      --bad: #b91c1c;
+      --shadow: 0 18px 50px rgba(23, 32, 42, .12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--wash);
+      color: var(--ink);
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      border: 0;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 700;
+      min-height: 42px;
+      padding: 10px 14px;
+    }
+
+    button:disabled {
+      opacity: .45;
+      cursor: not-allowed;
+    }
+
+    .app-shell {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 320px minmax(0, 1fr);
+    }
+
+    .login-screen {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background:
+        linear-gradient(135deg, rgba(20, 33, 61, .92), rgba(15, 118, 110, .86)),
+        #14213d;
+    }
+
+    .login-card {
+      width: min(860px, 100%);
+      background: white;
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .login-header {
+      padding: 22px;
+      border-bottom: 1px solid var(--line);
+      background: #fbfdff;
+    }
+
+    .login-header h1 {
+      margin: 0;
+      font-size: 26px;
+      letter-spacing: 0;
+    }
+
+    .login-header p {
+      margin: 6px 0 0;
+      color: var(--muted);
+    }
+
+    .login-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0;
+    }
+
+    .login-box {
+      padding: 22px;
+      display: grid;
+      gap: 14px;
+      border-right: 1px solid var(--line);
+    }
+
+    .login-box:last-child {
+      border-right: 0;
+    }
+
+    .login-box h2 {
+      margin: 0;
+      font-size: 20px;
+      letter-spacing: 0;
+    }
+
+    .login-box p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    aside {
+      background: #14213d;
+      color: white;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .brand {
+      display: grid;
+      grid-template-columns: 52px 1fr;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .brand-mark {
+      width: 52px;
+      height: 52px;
+      border-radius: 8px;
+      background:
+        radial-gradient(circle at 36px 15px, #fbbf24 0 7px, transparent 8px),
+        linear-gradient(135deg, #14b8a6, #2563eb);
+      position: relative;
+      box-shadow: inset 0 0 0 2px rgba(255,255,255,.24);
+    }
+
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      left: 12px;
+      bottom: 10px;
+      width: 28px;
+      height: 18px;
+      background: rgba(255,255,255,.9);
+      border-radius: 18px 18px 8px 8px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.2;
+      letter-spacing: 0;
+    }
+
+    .brand p {
+      margin: 4px 0 0;
+      color: #cbd5e1;
+      font-size: 13px;
+    }
+
+    .summary {
+      display: grid;
+      gap: 10px;
+    }
+
+    .metric {
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 8px;
+      padding: 13px;
+      background: rgba(255,255,255,.07);
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 24px;
+      margin-bottom: 3px;
+    }
+
+    .metric span {
+      color: #dbeafe;
+      font-size: 13px;
+    }
+
+    .side-actions {
+      display: grid;
+      gap: 10px;
+      margin-top: auto;
+    }
+
+    .side-actions button {
+      background: rgba(255,255,255,.12);
+      color: white;
+      border: 1px solid rgba(255,255,255,.2);
+    }
+
+    .role-card {
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 8px;
+      padding: 13px;
+      background: rgba(255,255,255,.07);
+      color: #dbeafe;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .role-card strong {
+      display: block;
+      color: white;
+      margin-bottom: 3px;
+      word-break: break-word;
+    }
+
+    main {
+      min-width: 0;
+      padding: 24px;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .tabs {
+      display: inline-grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      background: white;
+    }
+
+    .tabs button {
+      border-radius: 0;
+      color: var(--muted);
+      background: white;
+      padding: 10px 18px;
+    }
+
+    .tabs button.active {
+      color: white;
+      background: var(--brand);
+    }
+
+    .search {
+      width: min(420px, 100%);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: white;
+      padding: 11px 12px;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .panel-header {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: #fbfdff;
+    }
+
+    .panel-header h2 {
+      margin: 0;
+      font-size: 20px;
+      letter-spacing: 0;
+    }
+
+    .panel-header p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    form {
+      padding: 20px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .field {
+      display: grid;
+      gap: 7px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field.half {
+      grid-column: span 2;
+    }
+
+    label,
+    legend {
+      font-weight: 700;
+      font-size: 13px;
+      color: #263445;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 10px 11px;
+      background: white;
+      color: var(--ink);
+      min-height: 42px;
+    }
+
+    textarea {
+      min-height: 84px;
+      resize: vertical;
+    }
+
+    fieldset {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+      margin: 0;
+      display: grid;
+      gap: 12px;
+      background: #fcfdff;
+    }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .choice-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-height: 40px;
+      padding: 9px 10px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: white;
+      color: #263445;
+    }
+
+    .choice-row input {
+      width: 17px;
+      min-height: 17px;
+      padding: 0;
+      accent-color: var(--brand);
+    }
+
+    .meal-table {
+      width: 100%;
+      border-collapse: collapse;
+      overflow: hidden;
+      border-radius: 8px;
+    }
+
+    .meal-table th,
+    .meal-table td {
+      border: 1px solid var(--line);
+      padding: 10px;
+      text-align: left;
+      vertical-align: middle;
+      background: white;
+    }
+
+    .meal-table th {
+      background: #edf7f6;
+      font-size: 13px;
+      color: #24433f;
+    }
+
+    .meal-table input {
+      width: 17px;
+      min-height: 17px;
+      accent-color: var(--brand);
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 6px;
+    }
+
+    .primary {
+      background: var(--brand);
+      color: white;
+    }
+
+    .primary:hover {
+      background: var(--brand-dark);
+    }
+
+    .secondary {
+      background: #e8eef6;
+      color: #263445;
+    }
+
+    .danger {
+      background: #fee2e2;
+      color: var(--bad);
+    }
+
+    .records {
+      padding: 0;
+    }
+
+    .record-list {
+      display: grid;
+    }
+
+    .record {
+      display: grid;
+      grid-template-columns: 1fr .65fr .65fr .85fr .85fr auto;
+      gap: 12px;
+      align-items: center;
+      padding: 15px 20px;
+      border-top: 1px solid var(--line);
+      background: white;
+    }
+
+    .record:first-child {
+      border-top: 0;
+    }
+
+    .record strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .record span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .badge {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 5px 9px;
+      font-size: 12px;
+      font-weight: 700;
+      background: #ecfdf5;
+      color: var(--good);
+    }
+
+    .record-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .parent-report {
+      padding: 20px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .parent-title {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: flex-start;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 14px;
+    }
+
+    .parent-title h3 {
+      margin: 0;
+      font-size: 24px;
+      letter-spacing: 0;
+    }
+
+    .parent-title p {
+      margin: 5px 0 0;
+      color: var(--muted);
+    }
+
+    .report-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .report-item {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      background: #fcfdff;
+      min-height: 76px;
+    }
+
+    .report-item.full {
+      grid-column: 1 / -1;
+    }
+
+    .report-item span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .report-item strong,
+    .report-item div {
+      line-height: 1.45;
+    }
+
+    .acknowledged {
+      background: #ecfdf5;
+      color: var(--good);
+    }
+
+    .pending {
+      background: #fff7ed;
+      color: var(--accent);
+    }
+
+    .admin-grid {
+      padding: 20px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .admin-box {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fcfdff;
+      padding: 14px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .admin-box h3 {
+      margin: 0;
+      font-size: 18px;
+      letter-spacing: 0;
+    }
+
+    .admin-row {
+      display: grid;
+      grid-template-columns: 1.1fr .8fr .8fr auto;
+      gap: 10px;
+      align-items: center;
+      border-top: 1px solid var(--line);
+      padding-top: 12px;
+    }
+
+    .admin-row:first-of-type {
+      border-top: 0;
+      padding-top: 0;
+    }
+
+    .small-note {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .query-box {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      padding: 12px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .empty {
+      padding: 34px 20px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .toast {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      background: #17202a;
+      color: white;
+      padding: 12px 14px;
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      transform: translateY(120px);
+      transition: transform .2s ease;
+      z-index: 10;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+    }
+
+    .hide {
+      display: none;
+    }
+
+    @media (max-width: 980px) {
+      .app-shell {
+        grid-template-columns: 1fr;
+      }
+
+      aside {
+        min-height: auto;
+      }
+
+      .summary {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 720px) {
+      main {
+        padding: 14px;
+      }
+
+      .toolbar,
+      .panel-header,
+      .record {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .toolbar {
+        display: grid;
+      }
+
+      .grid,
+      .login-grid,
+      .choice-grid,
+      .summary,
+      .record,
+      .admin-row,
+      .report-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .login-box {
+        border-right: 0;
+        border-top: 1px solid var(--line);
+      }
+
+      .field.half {
+        grid-column: 1 / -1;
+      }
+
+      .meal-table {
+        font-size: 13px;
+      }
+
+      .meal-table th,
+      .meal-table td {
+        padding: 8px;
+      }
+    }
+
+    @media print {
+      body {
+        background: white;
+      }
+
+      aside,
+      .toolbar,
+      .form-actions,
+      .records,
+      #recordsPanel,
+      #formPanel.hide,
+      .parent-actions,
+      .toast {
+        display: none !important;
+      }
+
+      .app-shell,
+      main {
+        display: block;
+        padding: 0;
+      }
+
+      .panel {
+        box-shadow: none;
+        border: 0;
+      }
+
+      input,
+      select,
+      textarea,
+      .choice-row,
+      fieldset,
+      .meal-table th,
+      .meal-table td {
+        border-color: #999;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <div class="login-header">
+        <h1>Day Care Daily Report</h1>
+        <p>Staff access for admin and teachers. Parent access is separate.</p>
+      </div>
+      <div class="login-grid">
+        <form id="teacherLoginForm" class="login-box" data-login-box="teacher">
+          <h2>Teacher Login</h2>
+          <p>Use verified teacher email and password to create, edit, export, and manage daily reports.</p>
+          <div class="field">
+            <label for="teacherEmail">Teacher Email ID</label>
+            <input id="teacherEmail" type="email" required="" placeholder="teacher@example.com">
+          </div>
+          <div class="field">
+            <label for="teacherPassword">Password</label>
+            <input id="teacherPassword" type="password" placeholder="Teacher password">
+          </div>
+          <div class="field">
+            <label for="teacherVerifyCode">Verification Code</label>
+            <input id="teacherVerifyCode" type="text" placeholder="For first-time verification">
+          </div>
+          <button class="primary" type="submit">Open Teacher Section</button>
+        </form>
+
+        <form id="parentLoginForm" class="login-box" data-login-box="parent">
+          <h2>Parent Login</h2>
+          <p>Use child name, registered mobile number, and OTP to view reports.</p>
+          <div class="field">
+            <label for="parentChildName">Child Name</label>
+            <input id="parentChildName" type="text" required="" placeholder="Enter child name">
+          </div>
+          <div class="field">
+            <label for="parentMobile">Mobile Number</label>
+            <input id="parentMobile" type="tel" required="" placeholder="Registered mobile number">
+          </div>
+          <div class="field">
+            <label for="parentOtp">OTP</label>
+            <input id="parentOtp" type="text" required="" placeholder="Enter OTP">
+          </div>
+          <button class="secondary" id="sendParentOtp" type="button">Send OTP</button>
+          <p class="small-note" id="parentOtpNote">OTP will appear here in offline demo mode.</p>
+          <button class="primary" type="submit">Open Parent Section</button>
+        </form>
+
+        <form id="adminLoginForm" class="login-box" data-login-box="admin">
+          <h2>Admin Login</h2>
+          <p>Manage teacher verification, password reset, reports, and parent queries.</p>
+          <div class="field">
+            <label for="adminEmail">Admin Email ID</label>
+            <input id="adminEmail" type="email" required="" placeholder="admin@daycare.local">
+          </div>
+          <div class="field">
+            <label for="adminPassword">Admin Password</label>
+            <input id="adminPassword" type="password" required="" placeholder="Admin password">
+          </div>
+          <button class="primary" type="submit">Open Admin Panel</button>
+          <p class="small-note">Default admin: admin@daycare.local / admin123</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <div id="appShell" class="app-shell hide">
+    <aside>
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true"></div>
+        <div>
+          <h1>Day Care Daily Report</h1>
+          <p>Teacher entry, parent-ready record</p>
+        </div>
+      </div>
+
+      <div class="role-card">
+        <strong id="activeRole">Not logged in</strong>
+        <span id="activeUser">Please login</span>
+      </div>
+
+      <div class="summary">
+        <div class="metric">
+          <strong id="totalReports">2</strong>
+          <span>Total reports</span>
+        </div>
+        <div class="metric">
+          <strong id="todayReports">1</strong>
+          <span>Reports today</span>
+        </div>
+        <div class="metric">
+          <strong id="childrenCount">2</strong>
+          <span>Children covered</span>
+        </div>
+      </div>
+
+      <div class="side-actions">
+        <button id="exportCsv" type="button">Export CSV</button>
+        <button id="exportJson" type="button">Export Backup</button>
+        <button id="clearAll" type="button">Clear All Records</button>
+        <button id="logoutBtn" type="button">Logout</button>
+      </div>
+    </aside>
+
+    <main>
+      <div class="toolbar">
+        <div class="tabs" aria-label="View selector">
+          <button id="newTab" class="active" type="button">New Report</button>
+          <button id="recordsTab" type="button">Saved Records</button>
+        </div>
+        <input id="searchBox" class="search" type="search" placeholder="Search child, teacher, date" aria-label="Search records">
+      </div>
+
+      <section id="formPanel" class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Daily Report Entry</h2>
+            <p>Complete the daycare report and save it for parent sharing.</p>
+          </div>
+          <span class="badge" id="editStatus">New</span>
+        </div>
+
+        <form id="reportForm">
+          <input type="hidden" id="recordId" value="">
+          <div class="grid">
+            <div class="field">
+              <label for="reportDate">Date *</label>
+              <input id="reportDate" type="date" required="">
+            </div>
+            <div class="field">
+              <label for="childName">Child's Name *</label>
+              <input id="childName" type="text" required="" placeholder="Child name">
+            </div>
+            <div class="field">
+              <label for="parentMobileReport">Parent Mobile *</label>
+              <input id="parentMobileReport" type="tel" required="" placeholder="Parent mobile number">
+            </div>
+            <div class="field">
+              <label for="arrivalTime">Arrival Time *</label>
+              <input id="arrivalTime" type="time" required="">
+            </div>
+            <div class="field">
+              <label for="departureTime">Departure Time *</label>
+              <input id="departureTime" type="time" required="">
+            </div>
+
+            <fieldset class="field full">
+              <legend>Meals &amp; Snacks *</legend>
+              <table class="meal-table">
+                <thead>
+                  <tr>
+                    <th>Meal</th>
+                    <th>Ate Well</th>
+                    <th>Partial</th>
+                    <th>Not Taken</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Lunch (12:15 - 12:45)</td>
+                    <td><input type="radio" name="lunch" value="Ate Well" required="" aria-label="Lunch ate well"></td>
+                    <td><input type="radio" name="lunch" value="Partial" aria-label="Lunch partial"></td>
+                    <td><input type="radio" name="lunch" value="Not Taken" aria-label="Lunch not taken"></td>
+                  </tr>
+                  <tr>
+                    <td>Fruit Break (2:45 - 3:00)</td>
+                    <td><input type="radio" name="fruitBreak" value="Ate Well" required="" aria-label="Fruit break ate well"></td>
+                    <td><input type="radio" name="fruitBreak" value="Partial" aria-label="Fruit break partial"></td>
+                    <td><input type="radio" name="fruitBreak" value="Not Taken" aria-label="Fruit break not taken"></td>
+                  </tr>
+                  <tr>
+                    <td>Evening Snack (5:00 - 5:20)</td>
+                    <td><input type="radio" name="eveningSnack" value="Ate Well" required="" aria-label="Evening snack ate well"></td>
+                    <td><input type="radio" name="eveningSnack" value="Partial" aria-label="Evening snack partial"></td>
+                    <td><input type="radio" name="eveningSnack" value="Not Taken" aria-label="Evening snack not taken"></td>
+                  </tr>
+                </tbody>
+              </table>
+            </fieldset>
+
+            <div class="field half">
+              <label for="napTime">Nap Time (12:45 - 2:45) *</label>
+              <input id="napTime" type="text" required="" placeholder="Example: Slept 1 hour 30 minutes">
+            </div>
+            <div class="field half">
+              <label for="homework">Homework (3:00 - 4:30) *</label>
+              <select id="homework" required="">
+                <option value="">Choose</option>
+                <option>Done</option>
+                <option>Not Done</option>
+              </select>
+            </div>
+
+            <fieldset class="field full">
+              <legend>Activities Done Today (4:30 - 5:00) *</legend>
+              <div class="choice-grid">
+                <label class="choice-row"><input type="radio" name="activity" value="Phonics" required=""> Phonics</label>
+                <label class="choice-row"><input type="radio" name="activity" value="Art &amp; Craft"> Art &amp; Craft</label>
+                <label class="choice-row"><input type="radio" name="activity" value="Dance"> Dance</label>
+                <label class="choice-row"><input type="radio" name="activity" value="Story Telling"> Story Telling</label>
+                <label class="choice-row"><input type="radio" name="activity" value="Music"> Music</label>
+                <label class="choice-row"><input type="radio" name="activity" value="Circle Time"> Circle Time</label>
+              </div>
+            </fieldset>
+
+            <div class="field full">
+              <label for="freePlay">Free Play (5:20 - 6:00)</label>
+              <input id="freePlay" type="text" placeholder="Example: Blocks, puzzles, outdoor play">
+            </div>
+
+            <fieldset class="field half">
+              <legend>Toileting/Hygiene *</legend>
+              <label class="choice-row"><input type="checkbox" name="hygiene" value="Independent"> Independent</label>
+              <label class="choice-row"><input type="checkbox" name="hygiene" value="Assistance Required"> Assistance Required</label>
+              <label class="choice-row"><input type="checkbox" name="hygiene" value="Diaper Changed"> Diaper Changed</label>
+            </fieldset>
+
+            <fieldset class="field half">
+              <legend>Mood &amp; Behaviour *</legend>
+              <label class="choice-row"><input type="checkbox" name="mood" value="Happy"> Happy</label>
+              <label class="choice-row"><input type="checkbox" name="mood" value="Active"> Active</label>
+              <label class="choice-row"><input type="checkbox" name="mood" value="Quiet"> Quiet</label>
+              <label class="choice-row"><input type="checkbox" name="mood" value="Unwell"> Unwell</label>
+            </fieldset>
+
+            <div class="field full">
+              <label for="teacherRemarks">Teacher's Remarks *</label>
+              <textarea id="teacherRemarks" required="" placeholder="Write observations, notes, or care instructions"></textarea>
+            </div>
+            <div class="field half">
+              <label for="teacherName">Day Care Teacher's Name *</label>
+              <input id="teacherName" type="text" required="" placeholder="Teacher name">
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button class="primary" type="submit">Save Report</button>
+            <button class="secondary" id="printReport" type="button">Print Report</button>
+            <button class="secondary" id="resetForm" type="button">New Blank Report</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="recordsPanel" class="panel records hide">
+        <div class="panel-header">
+          <div>
+            <h2>Saved Records</h2>
+            <p>Open, print, export, or remove saved daycare reports.</p>
+          </div>
+        </div>
+        <div id="recordList" class="record-list">
+        <article class="record">
+          <div>
+            <strong>BHANU</strong>
+            <span>Jun 24, 2026 | 01:00 to 04:00 | 9450226463</span>
+          </div>
+          <div>
+            <strong>Music</strong>
+            <span>Activity</span>
+          </div>
+          <div>
+            <strong>DIVYA</strong>
+            <span>Teacher</span>
+          </div>
+          <div>
+            <strong class="acknowledged badge">Acknowledged Jun 24, 2026</strong>
+            <span>Acknowledgement after viewing</span>
+          </div>
+          <div>
+            <strong>Received</strong>
+            <span>OKAY MAM I WILL SEND APPLE</span>
+          </div>
+          <div class="record-actions">
+            <button class="secondary" type="button" data-edit="469f764d-54bc-4e80-94e0-25a7eb698d4f">Open</button>
+            <button class="danger" type="button" data-delete="469f764d-54bc-4e80-94e0-25a7eb698d4f">Delete</button>
+          </div>
+        </article>
+      
+        <article class="record">
+          <div>
+            <strong>SURAJ</strong>
+            <span>Jun 22, 2026 | 12:00 to 05:00 | No mobile</span>
+          </div>
+          <div>
+            <strong>Phonics</strong>
+            <span>Activity</span>
+          </div>
+          <div>
+            <strong>AVNEESH</strong>
+            <span>Teacher</span>
+          </div>
+          <div>
+            <strong class="acknowledged badge">Acknowledged Jun 22, 2026</strong>
+            <span>Acknowledgement after viewing</span>
+          </div>
+          <div>
+            <strong>No query</strong>
+            <span>Suggestion / query</span>
+          </div>
+          <div class="record-actions">
+            <button class="secondary" type="button" data-edit="6dfc80e7-3ec1-4796-9faa-0b44762843b5">Open</button>
+            <button class="danger" type="button" data-delete="6dfc80e7-3ec1-4796-9faa-0b44762843b5">Delete</button>
+          </div>
+        </article>
+      </div>
+      </section>
+
+      <section id="parentPanel" class="panel hide">
+        <div class="panel-header">
+          <div>
+            <h2>Parent Section</h2>
+            <p>View reports for your child and acknowledge after reading.</p>
+          </div>
+          <span class="badge pending" id="parentAckStatus">Pending</span>
+        </div>
+        <div id="parentReport" class="parent-report"></div>
+      </section>
+
+      <section id="adminPanel" class="panel hide">
+        <div class="panel-header">
+          <div>
+            <h2>Admin Panel</h2>
+            <p>Manage teacher access, password reset, reports, and parent suggestions or queries.</p>
+          </div>
+          <span class="badge" id="adminStatus">Admin</span>
+        </div>
+        <div class="admin-grid">
+          <div class="admin-box">
+            <h3>Teacher Verification &amp; Password Reset</h3>
+            <div id="teacherAdminList"></div>
+          </div>
+          <div class="admin-box">
+            <h3>Parent Suggestions / Queries</h3>
+            <div id="adminQueryList"></div>
+          </div>
+          <div class="admin-box">
+            <h3>Report Management</h3>
+            <div id="adminReportList"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const storageKey = "daycareDailyReports";
+    const teacherStoreKey = "daycareTeacherAccounts";
+    const adminCredentials = { email: "admin@daycare.local", password: "admin123" };
+    const urlParams = new URLSearchParams(window.location.search);
+    const portalParam = urlParams.get("portal") || "";
+    const loginScreen = document.getElementById("loginScreen");
+    const appShell = document.getElementById("appShell");
+    const teacherLoginForm = document.getElementById("teacherLoginForm");
+    const parentLoginForm = document.getElementById("parentLoginForm");
+    const adminLoginForm = document.getElementById("adminLoginForm");
+    const form = document.getElementById("reportForm");
+    const recordList = document.getElementById("recordList");
+    const searchBox = document.getElementById("searchBox");
+    const formPanel = document.getElementById("formPanel");
+    const recordsPanel = document.getElementById("recordsPanel");
+    const parentPanel = document.getElementById("parentPanel");
+    const parentReport = document.getElementById("parentReport");
+    const adminPanel = document.getElementById("adminPanel");
+    const teacherAdminList = document.getElementById("teacherAdminList");
+    const adminQueryList = document.getElementById("adminQueryList");
+    const adminReportList = document.getElementById("adminReportList");
+    const newTab = document.getElementById("newTab");
+    const recordsTab = document.getElementById("recordsTab");
+    const toast = document.getElementById("toast");
+    const toolbar = document.querySelector(".toolbar");
+    const sideActions = document.querySelector(".side-actions");
+    const activeRole = document.getElementById("activeRole");
+    const activeUser = document.getElementById("activeUser");
+    const exportCsvButton = document.getElementById("exportCsv");
+    const exportJsonButton = document.getElementById("exportJson");
+    const clearAllButton = document.getElementById("clearAll");
+    const logoutButton = document.getElementById("logoutBtn");
+    let reports = loadReports();
+    let teacherAccounts = loadTeacherAccounts();
+    let session = { role: "", teacherEmail: "", childName: "", mobile: "" };
+    let parentOtp = "";
+
+    function today() {
+      return new Date().toISOString().slice(0, 10);
+    }
+
+    function normalizeName(value) {
+      return String(value || "").trim().toLowerCase();
+    }
+
+    function normalizeEmail(value) {
+      return String(value || "").trim().toLowerCase();
+    }
+
+    function normalizeMobile(value) {
+      return String(value || "").replace(/\D/g, "");
+    }
+
+    function makeCode() {
+      return Math.random().toString(36).slice(2, 8).toUpperCase();
+    }
+
+    function loadReports() {
+      try {
+        return JSON.parse(localStorage.getItem(storageKey)) || [];
+      } catch (error) {
+        return [];
+      }
+    }
+
+    function saveReports() {
+      localStorage.setItem(storageKey, JSON.stringify(reports));
+    }
+
+    function loadTeacherAccounts() {
+      try {
+        return JSON.parse(localStorage.getItem(teacherStoreKey)) || [];
+      } catch (error) {
+        return [];
+      }
+    }
+
+    function saveTeacherAccounts() {
+      localStorage.setItem(teacherStoreKey, JSON.stringify(teacherAccounts));
+    }
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      window.setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
+    function openApp(role, userValue) {
+      session = { role, teacherEmail: "", childName: "" };
+      loginScreen.classList.add("hide");
+      appShell.classList.remove("hide");
+      if (role === "teacher") {
+        session.teacherEmail = userValue;
+        activeRole.textContent = "Teacher Section";
+        activeUser.textContent = userValue;
+        toolbar.classList.remove("hide");
+        sideActions.classList.remove("hide");
+        exportCsvButton.classList.remove("hide");
+        exportJsonButton.classList.remove("hide");
+        clearAllButton.classList.remove("hide");
+        switchView("form");
+        showToast("Teacher login successful.");
+      } else if (role === "parent") {
+        session.childName = userValue.childName;
+        session.mobile = userValue.mobile;
+        activeRole.textContent = "Parent Section";
+        activeUser.textContent = `Child: ${userValue.childName} | Mobile: ${userValue.mobile}`;
+        toolbar.classList.add("hide");
+        sideActions.classList.remove("hide");
+        exportCsvButton.classList.add("hide");
+        exportJsonButton.classList.add("hide");
+        clearAllButton.classList.add("hide");
+        switchView("parent");
+        renderParentPortal();
+        showToast("Parent login successful.");
+      } else {
+        activeRole.textContent = "Admin Panel";
+        activeUser.textContent = userValue;
+        toolbar.classList.add("hide");
+        sideActions.classList.remove("hide");
+        exportCsvButton.classList.remove("hide");
+        exportJsonButton.classList.remove("hide");
+        clearAllButton.classList.remove("hide");
+        switchView("admin");
+        showToast("Admin login successful.");
+      }
+      renderStats();
+    }
+
+    function logout() {
+      session = { role: "", teacherEmail: "", childName: "", mobile: "" };
+      parentOtp = "";
+      appShell.classList.add("hide");
+      loginScreen.classList.remove("hide");
+      teacherLoginForm.reset();
+      parentLoginForm.reset();
+      adminLoginForm.reset();
+      blankForm();
+      applyPortalMode();
+    }
+
+    function applyPortalMode() {
+      const activePortal = ["admin", "teacher"].includes(portalParam) ? "staff" : portalParam;
+      document.querySelectorAll("[data-login-box]").forEach(box => {
+        const showForStaff = activePortal === "staff" && box.dataset.loginBox !== "parent";
+        const showForParent = activePortal === "parent" && box.dataset.loginBox === "parent";
+        const showDefault = !activePortal;
+        box.classList.toggle("hide", !(showDefault || showForStaff || showForParent));
+      });
+      if (activePortal === "parent") {
+        document.querySelector(".login-grid").style.gridTemplateColumns = "1fr";
+      }
+      if (activePortal === "staff") {
+        document.querySelector(".login-grid").style.gridTemplateColumns = "repeat(2, 1fr)";
+      }
+      const teacherEmailParam = urlParams.get("email") || "";
+      const teacherCodeParam = urlParams.get("code") || "";
+      if (teacherEmailParam) document.getElementById("teacherEmail").value = teacherEmailParam;
+      if (teacherCodeParam) document.getElementById("teacherVerifyCode").value = teacherCodeParam.toUpperCase();
+    }
+
+    function checkedValues(name) {
+      return Array.from(form.querySelectorAll(`input[name="${name}"]:checked`)).map(item => item.value);
+    }
+
+    function radioValue(name) {
+      const selected = form.querySelector(`input[name="${name}"]:checked`);
+      return selected ? selected.value : "";
+    }
+
+    function setCheckedGroup(name, values) {
+      form.querySelectorAll(`input[name="${name}"]`).forEach(item => {
+        item.checked = values.includes(item.value);
+      });
+    }
+
+    function setRadio(name, value) {
+      form.querySelectorAll(`input[name="${name}"]`).forEach(item => {
+        item.checked = item.value === value;
+      });
+    }
+
+    function validateGroups() {
+      if (!checkedValues("hygiene").length) {
+        showToast("Select at least one hygiene option.");
+        return false;
+      }
+      if (!checkedValues("mood").length) {
+        showToast("Select at least one mood option.");
+        return false;
+      }
+      return true;
+    }
+
+    function readForm() {
+      const existing = reports.find(item => item.id === document.getElementById("recordId").value);
+      return {
+        id: document.getElementById("recordId").value || crypto.randomUUID(),
+        date: document.getElementById("reportDate").value,
+        childName: document.getElementById("childName").value.trim(),
+        parentMobile: normalizeMobile(document.getElementById("parentMobileReport").value),
+        arrivalTime: document.getElementById("arrivalTime").value,
+        departureTime: document.getElementById("departureTime").value,
+        meals: {
+          lunch: radioValue("lunch"),
+          fruitBreak: radioValue("fruitBreak"),
+          eveningSnack: radioValue("eveningSnack")
+        },
+        napTime: document.getElementById("napTime").value.trim(),
+        activity: radioValue("activity"),
+        homework: document.getElementById("homework").value,
+        freePlay: document.getElementById("freePlay").value.trim(),
+        hygiene: checkedValues("hygiene"),
+        mood: checkedValues("mood"),
+        teacherRemarks: document.getElementById("teacherRemarks").value.trim(),
+        teacherName: document.getElementById("teacherName").value.trim(),
+        teacherEmail: session.teacherEmail || existing?.teacherEmail || "",
+        parentAcknowledgement: Boolean(existing?.parentAcknowledgement),
+        acknowledgedAt: existing?.acknowledgedAt || "",
+        parentQuery: existing?.parentQuery || "",
+        parentQueryAt: existing?.parentQueryAt || "",
+        updatedAt: new Date().toISOString()
+      };
+    }
+
+    function fillForm(report) {
+      document.getElementById("recordId").value = report.id || "";
+      document.getElementById("reportDate").value = report.date || today();
+      document.getElementById("childName").value = report.childName || "";
+      document.getElementById("parentMobileReport").value = report.parentMobile || "";
+      document.getElementById("arrivalTime").value = report.arrivalTime || "";
+      document.getElementById("departureTime").value = report.departureTime || "";
+      setRadio("lunch", report.meals?.lunch || "");
+      setRadio("fruitBreak", report.meals?.fruitBreak || "");
+      setRadio("eveningSnack", report.meals?.eveningSnack || "");
+      document.getElementById("napTime").value = report.napTime || "";
+      setRadio("activity", report.activity || "");
+      document.getElementById("homework").value = report.homework || "";
+      document.getElementById("freePlay").value = report.freePlay || "";
+      setCheckedGroup("hygiene", report.hygiene || []);
+      setCheckedGroup("mood", report.mood || []);
+      document.getElementById("teacherRemarks").value = report.teacherRemarks || "";
+      document.getElementById("teacherName").value = report.teacherName || "";
+      document.getElementById("editStatus").textContent = report.id ? "Editing" : "New";
+    }
+
+    function blankForm() {
+      form.reset();
+      document.getElementById("recordId").value = "";
+      document.getElementById("reportDate").value = today();
+      document.getElementById("editStatus").textContent = "New";
+    }
+
+    function switchView(view) {
+      const showRecords = view === "records";
+      const showParent = view === "parent";
+      const showAdmin = view === "admin";
+      formPanel.classList.toggle("hide", showRecords || showParent);
+      recordsPanel.classList.toggle("hide", !showRecords);
+      parentPanel.classList.toggle("hide", !showParent);
+      adminPanel.classList.toggle("hide", !showAdmin);
+      formPanel.classList.toggle("hide", showRecords || showParent || showAdmin);
+      recordsPanel.classList.toggle("hide", !showRecords || showAdmin);
+      parentPanel.classList.toggle("hide", !showParent || showAdmin);
+      newTab.classList.toggle("active", !showRecords && !showParent && !showAdmin);
+      recordsTab.classList.toggle("active", showRecords);
+      if (showRecords) renderRecords();
+      if (showParent) renderParentPortal();
+      if (showAdmin) renderAdminPanel();
+    }
+
+    function formatDate(value) {
+      if (!value) return "";
+      const date = new Date(`${value}T00:00:00`);
+      return date.toLocaleDateString(undefined, { day: "2-digit", month: "short", year: "numeric" });
+    }
+
+    function acknowledgementText(report) {
+      if (!report.parentAcknowledgement) return "Pending after viewing";
+      if (!report.acknowledgedAt) return "Acknowledged";
+      return `Acknowledged ${formatDate(report.acknowledgedAt.slice(0, 10))}`;
+    }
+
+    function renderStats() {
+      const visible = session.role === "parent"
+        ? reports.filter(item => normalizeName(item.childName) === normalizeName(session.childName) && normalizeMobile(item.parentMobile) === normalizeMobile(session.mobile))
+        : reports;
+      document.getElementById("totalReports").textContent = visible.length;
+      document.getElementById("todayReports").textContent = visible.filter(item => item.date === today()).length;
+      document.getElementById("childrenCount").textContent = new Set(visible.map(item => normalizeName(item.childName))).size;
+    }
+
+    function renderRecords() {
+      const term = searchBox.value.trim().toLowerCase();
+      const visible = reports
+        .filter(report => [report.childName, report.teacherName, report.date, report.activity].join(" ").toLowerCase().includes(term))
+        .sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+
+      if (!visible.length) {
+        recordList.innerHTML = '<div class="empty">No saved reports found.</div>';
+        return;
+      }
+
+      recordList.innerHTML = visible.map(report => `
+        <article class="record">
+          <div>
+            <strong>${escapeHtml(report.childName)}</strong>
+            <span>${formatDate(report.date)} | ${escapeHtml(report.arrivalTime)} to ${escapeHtml(report.departureTime)} | ${escapeHtml(report.parentMobile || "No mobile")}</span>
+          </div>
+          <div>
+            <strong>${escapeHtml(report.activity)}</strong>
+            <span>Activity</span>
+          </div>
+          <div>
+            <strong>${escapeHtml(report.teacherName)}</strong>
+            <span>Teacher</span>
+          </div>
+          <div>
+            <strong class="${report.parentAcknowledgement ? "acknowledged" : "pending"} badge">${acknowledgementText(report)}</strong>
+            <span>Acknowledgement after viewing</span>
+          </div>
+          <div>
+            <strong>${escapeHtml(report.parentQuery ? "Received" : "No query")}</strong>
+            <span>${escapeHtml(report.parentQuery || "Suggestion / query")}</span>
+          </div>
+          <div class="record-actions">
+            <button class="secondary" type="button" data-edit="${report.id}">Open</button>
+            <button class="danger" type="button" data-delete="${report.id}">Delete</button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function escapeHtml(value) {
+      return String(value || "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+      }[character]));
+    }
+
+    function downloadFile(name, content, type) {
+      const blob = new Blob([content], { type });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = name;
+      link.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function reportCard(report) {
+      return `
+        <article class="parent-report">
+          <div class="parent-title">
+            <div>
+              <h3>${escapeHtml(report.childName)}</h3>
+              <p>Daily daycare report for ${formatDate(report.date)}</p>
+            </div>
+            <span class="badge ${report.parentAcknowledgement ? "acknowledged" : "pending"}">${acknowledgementText(report)}</span>
+          </div>
+          <div class="report-grid">
+            <div class="report-item"><span>Arrival</span><strong>${escapeHtml(report.arrivalTime)}</strong></div>
+            <div class="report-item"><span>Departure</span><strong>${escapeHtml(report.departureTime)}</strong></div>
+            <div class="report-item"><span>Teacher</span><strong>${escapeHtml(report.teacherName)}</strong></div>
+            <div class="report-item"><span>Lunch</span><strong>${escapeHtml(report.meals?.lunch)}</strong></div>
+            <div class="report-item"><span>Fruit Break</span><strong>${escapeHtml(report.meals?.fruitBreak)}</strong></div>
+            <div class="report-item"><span>Evening Snack</span><strong>${escapeHtml(report.meals?.eveningSnack)}</strong></div>
+            <div class="report-item"><span>Nap Time</span><strong>${escapeHtml(report.napTime)}</strong></div>
+            <div class="report-item"><span>Activity</span><strong>${escapeHtml(report.activity)}</strong></div>
+            <div class="report-item"><span>Homework</span><strong>${escapeHtml(report.homework)}</strong></div>
+            <div class="report-item"><span>Free Play</span><strong>${escapeHtml(report.freePlay || "Not entered")}</strong></div>
+            <div class="report-item"><span>Toileting/Hygiene</span><strong>${escapeHtml((report.hygiene || []).join(", "))}</strong></div>
+            <div class="report-item"><span>Mood & Behaviour</span><strong>${escapeHtml((report.mood || []).join(", "))}</strong></div>
+            <div class="report-item full"><span>Teacher's Remarks</span><div>${escapeHtml(report.teacherRemarks)}</div></div>
+          </div>
+          <div class="form-actions parent-actions">
+            <button class="primary" type="button" data-acknowledge="${report.id}" ${report.parentAcknowledgement ? "disabled" : ""}>Acknowledge After Viewing</button>
+            <button class="secondary" type="button" data-print-parent="true">Print Report</button>
+          </div>
+          <div class="query-box ${report.parentAcknowledgement ? "" : "hide"}">
+            <label for="query-${report.id}">Any Suggestion / Query After Acknowledgement</label>
+            <textarea id="query-${report.id}" data-query-text="${report.id}" placeholder="Write suggestion or query for the daycare team">${escapeHtml(report.parentQuery || "")}</textarea>
+            <button class="secondary" type="button" data-save-query="${report.id}">Save Suggestion / Query</button>
+            <span class="small-note">${report.parentQueryAt ? `Last saved ${formatDate(report.parentQueryAt.slice(0, 10))}` : "Optional"}</span>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderParentPortal() {
+      if (session.role !== "parent") return;
+      const childReports = reports
+        .filter(report => normalizeName(report.childName) === normalizeName(session.childName) && normalizeMobile(report.parentMobile) === normalizeMobile(session.mobile))
+        .sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+      const pendingCount = childReports.filter(report => !report.parentAcknowledgement).length;
+      const status = childReports.length ? `${pendingCount} pending` : "No report";
+      document.getElementById("parentAckStatus").textContent = status;
+      document.getElementById("parentAckStatus").className = `badge ${pendingCount ? "pending" : "acknowledged"}`;
+      parentReport.innerHTML = childReports.length
+        ? childReports.map(reportCard).join("")
+        : '<div class="empty">No report found for this child name. Please check the spelling entered by the teacher.</div>';
+    }
+
+    function renderAdminPanel() {
+      renderTeacherAdminList();
+      renderAdminQueries();
+      renderAdminReports();
+    }
+
+    function renderTeacherAdminList() {
+      if (!teacherAccounts.length) {
+        teacherAdminList.innerHTML = '<div class="empty">No teacher account requests yet.</div>';
+        return;
+      }
+      teacherAdminList.innerHTML = teacherAccounts.map(account => `
+        <div class="admin-row">
+          <div>
+            <strong>${escapeHtml(account.email)}</strong>
+            <div class="small-note">${account.verified ? "Verified" : "Pending verification"} | ${account.password ? "Password set" : "Password not set"}</div>
+            <div class="small-note">Verification link: daycare-daily-report-software.html?portal=teacher&amp;email=${encodeURIComponent(account.email)}&amp;code=${encodeURIComponent(account.verificationCode || "")}</div>
+          </div>
+          <div>
+            <label for="reset-${escapeHtml(account.id)}">New Password</label>
+            <input id="reset-${escapeHtml(account.id)}" type="text" data-reset-password="${escapeHtml(account.id)}" placeholder="Set/reset password">
+          </div>
+          <div>
+            <strong>Verification Code</strong>
+            <div class="small-note">${escapeHtml(account.verificationCode || "None")}</div>
+          </div>
+          <div class="record-actions">
+            <button class="secondary" type="button" data-regenerate-code="${escapeHtml(account.id)}">New Link</button>
+            <button class="secondary" type="button" data-verify-teacher="${escapeHtml(account.id)}">Verify</button>
+            <button class="primary" type="button" data-reset-teacher="${escapeHtml(account.id)}">Reset Password</button>
+            <button class="danger" type="button" data-delete-teacher="${escapeHtml(account.id)}">Delete</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderAdminQueries() {
+      const queries = reports.filter(report => report.parentQuery);
+      if (!queries.length) {
+        adminQueryList.innerHTML = '<div class="empty">No parent suggestions or queries yet.</div>';
+        return;
+      }
+      adminQueryList.innerHTML = queries.map(report => `
+        <div class="query-box">
+          <strong>${escapeHtml(report.childName)} | ${formatDate(report.date)}</strong>
+          <div>${escapeHtml(report.parentQuery)}</div>
+          <span class="small-note">Saved ${report.parentQueryAt ? formatDate(report.parentQueryAt.slice(0, 10)) : ""}</span>
+        </div>
+      `).join("");
+    }
+
+    function renderAdminReports() {
+      if (!reports.length) {
+        adminReportList.innerHTML = '<div class="empty">No reports saved yet.</div>';
+        return;
+      }
+      adminReportList.innerHTML = reports.map(report => `
+        <div class="admin-row">
+          <div>
+            <strong>${escapeHtml(report.childName)}</strong>
+            <div class="small-note">${formatDate(report.date)} | ${escapeHtml(report.teacherName)} | ${escapeHtml(report.parentMobile || "No mobile")}</div>
+          </div>
+          <div><span class="badge ${report.parentAcknowledgement ? "acknowledged" : "pending"}">${acknowledgementText(report)}</span></div>
+          <div><span class="small-note">${escapeHtml(report.parentQuery || "No parent query")}</span></div>
+          <div class="record-actions">
+            <button class="danger" type="button" data-admin-delete-report="${escapeHtml(report.id)}">Delete Report</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function findTeacher(email) {
+      return teacherAccounts.find(account => normalizeEmail(account.email) === normalizeEmail(email));
+    }
+
+    function createTeacherRequest(email) {
+      const account = {
+        id: crypto.randomUUID(),
+        email: normalizeEmail(email),
+        verified: false,
+        verificationCode: makeCode(),
+        password: "",
+        createdAt: new Date().toISOString()
+      };
+      teacherAccounts.push(account);
+      saveTeacherAccounts();
+      return account;
+    }
+
+    function exportCsv() {
+      const headings = ["Date", "Child", "Parent Mobile", "Arrival", "Departure", "Lunch", "Fruit Break", "Evening Snack", "Nap", "Activity", "Homework", "Free Play", "Hygiene", "Mood", "Remarks", "Teacher", "Parent Acknowledgement", "Acknowledged At", "Parent Suggestion/Query", "Query At"];
+      const rows = reports.map(report => [
+        report.date,
+        report.childName,
+        report.parentMobile || "",
+        report.arrivalTime,
+        report.departureTime,
+        report.meals.lunch,
+        report.meals.fruitBreak,
+        report.meals.eveningSnack,
+        report.napTime,
+        report.activity,
+        report.homework,
+        report.freePlay,
+        report.hygiene.join("; "),
+        report.mood.join("; "),
+        report.teacherRemarks,
+        report.teacherName,
+        report.parentAcknowledgement ? "Yes" : "No",
+        report.acknowledgedAt || "",
+        report.parentQuery || "",
+        report.parentQueryAt || ""
+      ]);
+      const csv = [headings, ...rows].map(row => row.map(cell => `"${String(cell || "").replace(/"/g, '""')}"`).join(",")).join("\n");
+      downloadFile(`daycare-reports-${today()}.csv`, csv, "text/csv");
+    }
+
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      if (!form.checkValidity() || !validateGroups()) {
+        form.reportValidity();
+        return;
+      }
+      const report = readForm();
+      const existing = reports.findIndex(item => item.id === report.id);
+      if (existing >= 0) {
+        reports[existing] = report;
+      } else {
+        reports.push(report);
+      }
+      saveReports();
+      renderStats();
+      renderRecords();
+      fillForm(report);
+      showToast("Report saved.");
+    });
+
+    recordList.addEventListener("click", event => {
+      const editId = event.target.dataset.edit;
+      const deleteId = event.target.dataset.delete;
+      if (editId) {
+        const report = reports.find(item => item.id === editId);
+        if (report) {
+          fillForm(report);
+          switchView("form");
+        }
+      }
+      if (deleteId && confirm("Delete this saved report?")) {
+        reports = reports.filter(item => item.id !== deleteId);
+        saveReports();
+        renderStats();
+        renderRecords();
+        showToast("Report deleted.");
+      }
+    });
+
+    parentReport.addEventListener("click", event => {
+      const acknowledgeId = event.target.dataset.acknowledge;
+      const queryId = event.target.dataset.saveQuery;
+      if (event.target.dataset.printParent) {
+        window.print();
+        return;
+      }
+      if (queryId) {
+        const report = reports.find(item => item.id === queryId && normalizeName(item.childName) === normalizeName(session.childName));
+        const queryBox = parentReport.querySelector(`[data-query-text="${CSS.escape(queryId)}"]`);
+        if (!report || !queryBox) return;
+        report.parentQuery = queryBox.value.trim();
+        report.parentQueryAt = report.parentQuery ? new Date().toISOString() : "";
+        saveReports();
+        renderStats();
+        renderParentPortal();
+        showToast("Suggestion / query saved.");
+        return;
+      }
+      if (!acknowledgeId) return;
+      const report = reports.find(item => item.id === acknowledgeId && normalizeName(item.childName) === normalizeName(session.childName));
+      if (!report) return;
+      report.parentAcknowledgement = true;
+      report.acknowledgedAt = new Date().toISOString();
+      saveReports();
+      renderStats();
+      renderParentPortal();
+      showToast("Parent acknowledgement saved.");
+    });
+
+    teacherLoginForm.addEventListener("submit", event => {
+      event.preventDefault();
+      const email = document.getElementById("teacherEmail").value.trim();
+      const password = document.getElementById("teacherPassword").value;
+      const verificationCode = document.getElementById("teacherVerifyCode").value.trim().toUpperCase();
+      let account = findTeacher(email);
+      if (!account) {
+        account = createTeacherRequest(email);
+        showToast(`First-time verification request created. Admin will share code ${account.verificationCode}.`);
+        return;
+      }
+      if (!account.verified && verificationCode && verificationCode === account.verificationCode) {
+        account.verified = true;
+        saveTeacherAccounts();
+      }
+      if (!account.verified) {
+        showToast("Teacher email is not verified. Ask admin for verification link/code.");
+        return;
+      }
+      if (!account.password) {
+        showToast("Password is not set. Ask admin to reset/set password.");
+        return;
+      }
+      if (account.password !== password) {
+        showToast("Incorrect teacher password.");
+        return;
+      }
+      openApp("teacher", account.email);
+    });
+
+    parentLoginForm.addEventListener("submit", event => {
+      event.preventDefault();
+      const childName = document.getElementById("parentChildName").value.trim();
+      const mobile = normalizeMobile(document.getElementById("parentMobile").value);
+      const otp = document.getElementById("parentOtp").value.trim();
+      if (!parentOtp) {
+        showToast("Please send OTP first.");
+        return;
+      }
+      if (otp !== parentOtp) {
+        showToast("Incorrect OTP.");
+        return;
+      }
+      openApp("parent", { childName, mobile });
+    });
+
+    document.getElementById("sendParentOtp").addEventListener("click", () => {
+      const childName = document.getElementById("parentChildName").value.trim();
+      const mobile = normalizeMobile(document.getElementById("parentMobile").value);
+      if (!childName || !mobile) {
+        showToast("Enter child name and mobile number first.");
+        return;
+      }
+      const matched = reports.some(report => normalizeName(report.childName) === normalizeName(childName) && normalizeMobile(report.parentMobile) === mobile);
+      if (!matched) {
+        showToast("No report found for this child and mobile number.");
+        return;
+      }
+      parentOtp = String(Math.floor(100000 + Math.random() * 900000));
+      document.getElementById("parentOtpNote").textContent = `Demo OTP: ${parentOtp}`;
+      showToast("OTP generated for parent login.");
+    });
+
+    adminLoginForm.addEventListener("submit", event => {
+      event.preventDefault();
+      const email = normalizeEmail(document.getElementById("adminEmail").value);
+      const password = document.getElementById("adminPassword").value;
+      if (email !== adminCredentials.email || password !== adminCredentials.password) {
+        showToast("Incorrect admin login.");
+        return;
+      }
+      openApp("admin", email);
+    });
+
+    teacherAdminList.addEventListener("click", event => {
+      const verifyId = event.target.dataset.verifyTeacher;
+      const resetId = event.target.dataset.resetTeacher;
+      const regenerateId = event.target.dataset.regenerateCode;
+      const deleteId = event.target.dataset.deleteTeacher;
+      const id = verifyId || resetId || regenerateId || deleteId;
+      if (!id) return;
+      const account = teacherAccounts.find(item => item.id === id);
+      if (!account) return;
+      if (verifyId) {
+        account.verified = true;
+        saveTeacherAccounts();
+        renderAdminPanel();
+        showToast("Teacher verified.");
+      }
+      if (resetId) {
+        const input = teacherAdminList.querySelector(`[data-reset-password="${CSS.escape(resetId)}"]`);
+        const nextPassword = input ? input.value.trim() : "";
+        if (!nextPassword) {
+          showToast("Enter new password for teacher.");
+          return;
+        }
+        account.password = nextPassword;
+        account.verified = true;
+        saveTeacherAccounts();
+        renderAdminPanel();
+        showToast("Teacher password reset by admin.");
+      }
+      if (regenerateId) {
+        account.verificationCode = makeCode();
+        account.verified = false;
+        saveTeacherAccounts();
+        renderAdminPanel();
+        showToast(`New verification code generated: ${account.verificationCode}`);
+      }
+      if (deleteId && confirm("Delete this teacher account?")) {
+        teacherAccounts = teacherAccounts.filter(item => item.id !== deleteId);
+        saveTeacherAccounts();
+        renderAdminPanel();
+        showToast("Teacher account deleted.");
+      }
+    });
+
+    adminReportList.addEventListener("click", event => {
+      const deleteId = event.target.dataset.adminDeleteReport;
+      if (!deleteId) return;
+      if (confirm("Delete this report?")) {
+        reports = reports.filter(item => item.id !== deleteId);
+        saveReports();
+        renderStats();
+        renderAdminPanel();
+        showToast("Report deleted by admin.");
+      }
+    });
+
+    document.getElementById("resetForm").addEventListener("click", blankForm);
+    document.getElementById("printReport").addEventListener("click", () => window.print());
+    document.getElementById("exportCsv").addEventListener("click", exportCsv);
+    document.getElementById("exportJson").addEventListener("click", () => {
+      downloadFile(`daycare-reports-backup-${today()}.json`, JSON.stringify(reports, null, 2), "application/json");
+    });
+    document.getElementById("clearAll").addEventListener("click", () => {
+      if (!reports.length) return showToast("No records to clear.");
+      if (confirm("Clear all saved reports from this browser?")) {
+        reports = [];
+        saveReports();
+        renderStats();
+        renderRecords();
+        blankForm();
+        showToast("All records cleared.");
+      }
+    });
+
+    newTab.addEventListener("click", () => switchView("form"));
+    recordsTab.addEventListener("click", () => switchView("records"));
+    searchBox.addEventListener("input", renderRecords);
+    logoutButton.addEventListener("click", logout);
+
+    applyPortalMode();
+    blankForm();
+    renderStats();
+    renderRecords();
+  </script>
+
+
+</body></html>
